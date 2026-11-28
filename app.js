@@ -34,6 +34,7 @@ const APP_CONFIG = {
     apiKey: "AIzaSyDZVmr6I7ZPI_y3UYMDIPhp-CSeqoiI2fM",
   authDomain: "chatboc-de2a1.firebaseapp.com",
   projectId: "chatboc-de2a1",
+  databaseURL: "https://chatboc-de2a1-default-rtdb.asia-southeast1.firebasedatabase.app",
   storageBucket: "chatboc-de2a1.firebasestorage.app",
   messagingSenderId: "642498370216",
   appId: "1:642498370216:web:c1a53a55df014d29dac09d",
