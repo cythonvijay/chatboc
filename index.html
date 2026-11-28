@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>OpenUp Chat</title>
+  <meta name="description" content="A private two-person chat." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Lock screen -->
+  <section id="lock-screen" class="lock-screen" aria-label="Locked">
+    <div class="lock-card">
+      <div class="lock-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="4" y="10.5" width="16" height="10" rx="2"></rect>
+          <path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"></path>
+        </svg>
+      </div>
+      <h1 class="lock-title">OpenUp Chat</h1>
+      <p class="lock-sub">Enter the shared password to open this room.</p>
+
+      <form id="unlock-form" autocomplete="off">
+        <label for="password-input" class="visually-hidden">Password</label>
+        <input
+          id="password-input"
+          name="password"
+          type="password"
+          inputmode="text"
+          placeholder="Password"
+          autocomplete="current-password"
+          required
+        />
+        <button id="unlock-btn" type="submit">Unlock</button>
+      </form>
+
+      <p id="lock-error" class="lock-error" role="alert" aria-live="polite" hidden></p>
+
+      <p class="lock-note">
+        Demo password is <code>openup123</code> &mdash; change it by setting a new
+        <code>passwordSha256</code> value in <code>app.js</code>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main chat app -->
+  <main id="chat-app" class="chat-app" hidden>
+
+    <header class="chat-header">
+      <div class="header-left">
+        <span id="mode-pill" class="mode-pill">Local preview</span>
+        <div class="presence">
+          <span class="presence-item">
+            <span id="dot-me" class="presence-dot offline" aria-hidden="true"></span>
+            <span class="presence-label">Me</span>
+          </span>
+          <span class="presence-item">
+            <span id="dot-her" class="presence-dot offline" aria-hidden="true"></span>
+            <span class="presence-label">Her</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span id="sync-status" class="sync-status">Connecting&hellip;</span>
+        <label for="role-select" class="visually-hidden">Your role</label>
+        <select id="role-select" class="role-select" aria-label="Your role">
+          <option value="me">I'm Me</option>
+          <option value="her">I'm Her</option>
+        </select>
+        <button id="lock-btn" class="icon-btn" type="button" title="Lock" aria-label="Lock chat">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="4" y="10.5" width="16" height="10" rx="2"></rect>
+            <path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="banner-notice" class="banner-notice" role="status" aria-live="polite" hidden></div>
+
+    <div id="messages-feed" class="messages-feed" aria-live="polite">
+      <div id="empty-state" class="empty-state">
+        <p>No messages yet.</p>
+        <p class="empty-sub">Messages disappear 2 minutes after both of you have read them.</p>
+      </div>
+    </div>
+
+    <form id="message-form" class="composer" autocomplete="off">
+      <label for="message-input" class="visually-hidden">Message</label>
+      <textarea
+        id="message-input"
+        name="message"
+        rows="1"
+        maxlength="2000"
+        placeholder="Type a message"
+        required
+      ></textarea>
+      <button id="send-btn" class="send-btn" type="submit" aria-label="Send message">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M3.4 20.6 21 12 3.4 3.4 3 10l12 2-12 2z"></path>
+        </svg>
+      </button>
+    </form>
+
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

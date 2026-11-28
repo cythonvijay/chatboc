@@ -1,0 +1,56 @@
+{
+  "rules": {
+    "openup-rooms": {
+      "$roomId": {
+        ".read": "true",
+        ".write": "true",
+
+        "messages": {
+          "$msgId": {
+            ".validate": "newData.hasChildren(['sender', 'text', 'createdAt'])",
+
+            "sender": {
+              ".validate": "newData.isString() && (newData.val() === 'me' || newData.val() === 'her')"
+            },
+
+            "text": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000"
+            },
+
+            "createdAt": {
+              ".validate": "newData.isNumber()"
+            },
+
+            "readBy": {
+              "$role": {
+                ".validate": "newData.isNumber() && ($role === 'me' || $role === 'her')"
+              }
+            },
+
+            "deleteAt": {
+              ".validate": "newData.val() === null || newData.isNumber()"
+            },
+
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+
+        "presence": {
+          "me": {
+            ".validate": "newData.isBoolean()"
+          },
+          "her": {
+            ".validate": "newData.isBoolean()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    ".read": false,
+    ".write": false
+  }
+}
