@@ -26,20 +26,19 @@ const APP_CONFIG = {
   defaultRole: "me",
   roomPath: "openup-rooms/private-room-change-me",
 
-  // SHA-256 of the demo password "openup123". Generate your own with:
-  //   node -e "crypto.subtle.digest('SHA-256', new TextEncoder().encode('YOUR_PASSWORD')).then(b=>console.log(Buffer.from(b).toString('hex')))"
-  // or see README.md for a browser-console snippet.
+  // SHA-256 of your password. Generate it with the snippet in README.md.
   passwordSha256:
-    d87e100afade773bc8b8c3c6d38ea0869f265ff8f79f768288641ec0b5167b60,
-const firebaseConfig = {
-  apiKey: "AIzaSyDZVmr6I7ZPI_y3UYMDIPhp-CSeqoiI2fM",
+    "d87e100afade773bc8b8c3c6d38ea0869f265ff8f79f768288641ec0b5167b60",
+
+  firebaseConfig: {
+    apiKey: "AIzaSyDZVmr6I7ZPI_y3UYMDIPhp-CSeqoiI2fM",
   authDomain: "chatboc-de2a1.firebaseapp.com",
   projectId: "chatboc-de2a1",
   storageBucket: "chatboc-de2a1.firebasestorage.app",
   messagingSenderId: "642498370216",
   appId: "1:642498370216:web:c1a53a55df014d29dac09d",
   measurementId: "G-72N4ZMD7QS"
-};
+  },
 };
 
 const READ_DELETE_DELAY_MS = 120000; // 2 minutes
