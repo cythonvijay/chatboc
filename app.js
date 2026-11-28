@@ -30,7 +30,7 @@ const APP_CONFIG = {
   //   node -e "crypto.subtle.digest('SHA-256', new TextEncoder().encode('YOUR_PASSWORD')).then(b=>console.log(Buffer.from(b).toString('hex')))"
   // or see README.md for a browser-console snippet.
   passwordSha256:
-    "beebca8aab587ffc8ab6f2d1b86d786c3888f117d74861da4ca82d7d2a3a19ec",
+    d87e100afade773bc8b8c3c6d38ea0869f265ff8f79f768288641ec0b5167b60,
 const firebaseConfig = {
   apiKey: "AIzaSyDZVmr6I7ZPI_y3UYMDIPhp-CSeqoiI2fM",
   authDomain: "chatboc-de2a1.firebaseapp.com",
