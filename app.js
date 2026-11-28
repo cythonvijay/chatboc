@@ -31,16 +31,15 @@ const APP_CONFIG = {
   // or see README.md for a browser-console snippet.
   passwordSha256:
     "beebca8aab587ffc8ab6f2d1b86d786c3888f117d74861da4ca82d7d2a3a19ec",
-
-  firebaseConfig: {
-    apiKey: "YOUR_FIREBASE_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID",
-  },
+const firebaseConfig = {
+  apiKey: "AIzaSyDZVmr6I7ZPI_y3UYMDIPhp-CSeqoiI2fM",
+  authDomain: "chatboc-de2a1.firebaseapp.com",
+  projectId: "chatboc-de2a1",
+  storageBucket: "chatboc-de2a1.firebasestorage.app",
+  messagingSenderId: "642498370216",
+  appId: "1:642498370216:web:c1a53a55df014d29dac09d",
+  measurementId: "G-72N4ZMD7QS"
+};
 };
 
 const READ_DELETE_DELAY_MS = 120000; // 2 minutes
